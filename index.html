@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaCore Studio | Responsive Sticky Navigation &amp; Dropdown</title>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. STICKY NAVIGATION BAR (<header> & <nav> with Flexbox)
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="navbar-container">
+      <!-- Website Logo & Brand Name -->
+      <a href="#home" class="brand-logo" aria-label="NexaCore Studio Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </span>
+        <span class="brand-text">Nexa<span>Core</span> Studio</span>
+      </a>
+
+      <!-- Mobile Hamburger Toggle Button -->
+      <button
+        type="button"
+        class="hamburger-btn"
+        id="hamburger-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <!-- Navigation Links & Dropdown -->
+      <nav class="nav-menu-wrapper" id="primary-navigation" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#home" class="nav-link active" data-nav-section="home">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#about" class="nav-link" data-nav-section="about">About</a>
+          </li>
+
+          <!-- Services Item with Functional Dropdown Menu -->
+          <li class="nav-item has-dropdown" id="services-dropdown-item">
+            <button
+              type="button"
+              class="nav-link dropdown-trigger"
+              id="services-dropdown-btn"
+              data-nav-section="services"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="services-submenu"
+            >
+              <span>Services</span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <!-- Dropdown Submenu (4 Clickable Items) -->
+            <ul class="dropdown-menu" id="services-submenu" role="menu" aria-label="Services Submenu">
+              <li class="dropdown-header" role="presentation">Core Solutions</li>
+
+              <li role="none">
+                <a href="#service-web" class="dropdown-link" role="menuitem">
+                  <span class="dropdown-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="16 18 22 12 16 6"></polyline>
+                      <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                  </span>
+                  <span class="dropdown-item-content">
+                    <span class="dropdown-item-title">Web Development</span>
+                    <span class="dropdown-item-desc">Full-stack platforms &amp; fast web apps</span>
+                  </span>
+                </a>
+              </li>
+
+              <li role="none">
+                <a href="#service-uiux" class="dropdown-link" role="menuitem">
+                  <span class="dropdown-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="3" y1="9" x2="21" y2="9"></line>
+                      <line x1="9" y1="21" x2="9" y2="9"></line>
+                    </svg>
+                  </span>
+                  <span class="dropdown-item-content">
+                    <span class="dropdown-item-title">UI/UX Design</span>
+                    <span class="dropdown-item-desc">Design systems &amp; user-first interfaces</span>
+                  </span>
+                </a>
+              </li>
+
+              <li role="none">
+                <a href="#service-cloud" class="dropdown-link" role="menuitem">
+                  <span class="dropdown-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                    </svg>
+                  </span>
+                  <span class="dropdown-item-content">
+                    <span class="dropdown-item-title">Cloud &amp; DevOps</span>
+                    <span class="dropdown-item-desc">Scalable infrastructure &amp; CI/CD pipelines</span>
+                  </span>
+                </a>
+              </li>
+
+              <li role="none">
+                <a href="#service-mobile" class="dropdown-link" role="menuitem">
+                  <span class="dropdown-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                      <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                    </svg>
+                  </span>
+                  <span class="dropdown-item-content">
+                    <span class="dropdown-item-title">Mobile App Solutions</span>
+                    <span class="dropdown-item-desc">Native &amp; cross-platform iOS/Android</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a href="#portfolio" class="nav-link" data-nav-section="portfolio">Portfolio</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#contact" class="nav-link" data-nav-section="contact">Contact</a>
+          </li>
+        </ul>
+
+        <!-- CTA Button -->
+        <a href="#contact" class="nav-cta-btn">Get Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. MAIN PAGE SECTIONS (Interactive Demo End-to-End)
+       ======================================================================== -->
+  <main>
+    <!-- Hero Section (#home) -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">Enterprise Digital Product Studio</div>
+          <h1 class="hero-title">
+            Engineering Modern <span>Digital Experiences</span> That Scale.
+          </h1>
+          <p class="hero-description">
+            NexaCore Studio partners with ambitious organizations to design, build, and deploy high-performance web applications, intuitive interfaces, and resilient cloud architectures.
+          </p>
+          <div class="hero-actions">
+            <a href="#services" class="btn-primary">Explore Services</a>
+            <a href="#portfolio" class="btn-secondary">View Case Studies</a>
+          </div>
+        </div>
+
+        <!-- Interactive Navigation Feature Checklist -->
+        <aside class="hero-guide-card" aria-label="Navigation Features Guide">
+          <h2 class="guide-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            Try the Sticky Navigation Bar
+          </h2>
+          <ul class="guide-list">
+            <li>
+              <span class="guide-check">✓</span>
+              <span>Click <strong>Services</strong> in the header to open the animated dropdown menu with 4 clickable solutions.</span>
+            </li>
+            <li>
+              <span class="guide-check">✓</span>
+              <span>Click anywhere outside the dropdown or press <strong>Escape</strong> to close it automatically.</span>
+            </li>
+            <li>
+              <span class="guide-check">✓</span>
+              <span>Scroll down the page to watch the <strong>active link highlight</strong> update automatically via scroll-spy.</span>
+            </li>
+            <li>
+              <span class="guide-check">✓</span>
+              <span>Resize below <strong>900px</strong> to test the morphing hamburger icon and inline mobile accordion drawer.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About Section (#about) -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Who We Are</span>
+          <h2 class="section-title">Precision Engineering Meets Strategic Design</h2>
+          <p class="section-subtitle">
+            We combine clean software architecture with human-centered design principles to deliver digital products that perform reliably across every device.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-number">01 / ARCHITECTURE</span>
+            <h3>Performance-First Code</h3>
+            <p>Semantic markup, modular styles, and lean JavaScript engineered for sub-second load times and accessibility compliance.</p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-number">02 / DESIGN</span>
+            <h3>Adaptive Across Screens</h3>
+            <p>Fluid Flexbox layouts and responsive breakpoints guarantee effortless usability from desktop monitors to compact smartphones.</p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-number">03 / DELIVERY</span>
+            <h3>Transparent Collaboration</h3>
+            <p>Iterative sprints, automated testing pipelines, and clear milestones keep stakeholders aligned from concept to launch.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section (#services + 4 Dropdown Targets) -->
+    <section id="services" class="section services-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Our Expertise</span>
+          <h2 class="section-title">End-to-End Digital Services</h2>
+          <p class="section-subtitle">
+            Select any specialty from the <strong>Services</strong> dropdown menu above to jump directly to its service card below.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Target 1: #service-web -->
+          <article id="service-web" class="service-card">
+            <div class="service-icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Web Development</h3>
+            <p>Custom web applications, enterprise portals, and API integrations built with modern standards for speed and reliability.</p>
+            <span class="service-tag">Frontend &amp; Backend</span>
+          </article>
+
+          <!-- Target 2: #service-uiux -->
+          <article id="service-uiux" class="service-card">
+            <div class="service-icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="9" y1="21" x2="9" y2="9"></line>
+              </svg>
+            </div>
+            <h3>UI/UX Design</h3>
+            <p>Interactive prototypes, scalable component libraries, and intuitive user journeys crafted to maximize customer engagement.</p>
+            <span class="service-tag">Product &amp; Brand Systems</span>
+          </article>
+
+          <!-- Target 3: #service-cloud -->
+          <article id="service-cloud" class="service-card">
+            <div class="service-icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+              </svg>
+            </div>
+            <h3>Cloud &amp; DevOps</h3>
+            <p>Automated CI/CD deployment workflows, container orchestration, and high-availability cloud infrastructure management.</p>
+            <span class="service-tag">99.99% Uptime SLA</span>
+          </article>
+
+          <!-- Target 4: #service-mobile -->
+          <article id="service-mobile" class="service-card">
+            <div class="service-icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </div>
+            <h3>Mobile App Solutions</h3>
+            <p>Responsive progressive web apps and native iOS/Android experiences engineered with offline-first performance.</p>
+            <span class="service-tag">iOS &amp; Android</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section (#portfolio) -->
+    <section id="portfolio" class="section portfolio-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Selected Work</span>
+          <h2 class="section-title">Featured Client Case Studies</h2>
+          <p class="section-subtitle">
+            Real-world digital transformations delivering measurable improvements in speed, conversion, and operational scale.
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="portfolio-card">
+            <div class="portfolio-banner banner-1">
+              <span class="portfolio-category">FinTech Platform</span>
+              <div class="portfolio-metric">+48% Conversion</div>
+            </div>
+            <div class="portfolio-body">
+              <h3>VeloPay Treasury Portal</h3>
+              <p>Redesigned multi-currency dashboard and real-time analytics workspace serving 120,000+ global business accounts.</p>
+            </div>
+          </article>
+
+          <article class="portfolio-card">
+            <div class="portfolio-banner banner-2">
+              <span class="portfolio-category">Cloud Infrastructure</span>
+              <div class="portfolio-metric">62% Faster Deploys</div>
+            </div>
+            <div class="portfolio-body">
+              <h3>Stratos Logistics Cloud</h3>
+              <p>Migrated legacy monolithic fleet tracking services into an event-driven microservices architecture.</p>
+            </div>
+          </article>
+
+          <article class="portfolio-card">
+            <div class="portfolio-banner banner-3">
+              <span class="portfolio-category">Mobile &amp; UI/UX</span>
+              <div class="portfolio-metric">4.9 ★ App Rating</div>
+            </div>
+            <div class="portfolio-body">
+              <h3>MedPulse Patient Companion</h3>
+              <p>Accessible cross-platform telehealth mobile suite streamlining appointment scheduling and lab reports.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section (#contact) -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-box">
+          <span class="section-eyebrow">Start a Conversation</span>
+          <h2 class="section-title">Ready to Build Your Next Project?</h2>
+          <p class="section-subtitle">
+            Connect with our engineering and design leads to scope your roadmap, timeline, and custom architecture quote.
+          </p>
+          <a href="#home" class="btn-primary">Back to Top</a>
+
+          <div class="contact-meta">
+            <span>hello@nexacorestudio.io</span>
+            <span>+1 (415) 890-4320</span>
+            <span>San Francisco &bull; Remote Worldwide</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    &copy; <span id="current-year"></span> NexaCore Studio. Built with Semantic HTML5, CSS3 Flexbox, and Vanilla JavaScript.
+  </footer>
+
+  <!-- ========================================================================
+       3. VANILLA JAVASCRIPT (Dropdown, Mobile Drawer, Outside-Click, Scroll-Spy)
+       ======================================================================== -->
+  <script src="script.js"></script>
+</body>
+</html>
